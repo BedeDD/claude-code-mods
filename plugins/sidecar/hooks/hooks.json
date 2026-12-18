@@ -1,0 +1,4 @@
+{
+  "description": "Sidecar: note tools, side pane and file polling",
+  "modules": ["./register.tsx"]
+}
