@@ -131,11 +131,15 @@ const PANE = {
 type FakeFile = { text: string; version: number; mtimeMs: number }
 
 // The engine beneath the mod: a project root with an in-memory file system.
-function fakeProject(on: On): Map<string, FakeFile> {
+function fakeProject(on: On, statusLines: unknown[] = []): Map<string, FakeFile> {
   const files = new Map<string, FakeFile>()
   on('session.root', () => ({ value: ROOT }))
   on('session.id', () => ({ value: 'session-1' }))
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', (_, e) => {
+    statusLines.push(e.text)
+
+    return { value: undefined }
+  })
   on('fs.exists', (_, e) => ({ value: files.has(e.path) }))
   on('fs.stat', (_, e) => {
     const file = files.get(e.path)
@@ -203,6 +207,17 @@ test('note_add stores the note and the pane shows it, on every surface', async (
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   expect((await ui.find({ type: 'Text', text: /No open side notes/ }))?.text).toBe('No open side notes.')
   await ui.unmount()
+})
+
+test('the status line gives the count without the plugin name, which Claude Code adds', async ($, on) => {
+  const shown: unknown[] = []
+  fakeProject(on, shown)
+  mock.clock(on, { now: Date.parse(AT) })
+
+  await $.tool.run({ tool: 'mcp__sidecar__note_add', tool_use_id: 'call-1', text: 'Retry ignores 429', path: 'lib/client.ts' })
+  await $.tool.run({ tool: 'mcp__sidecar__note_resolve', tool_use_id: 'call-2', id: 1, status: 'done' })
+
+  expect(shown).toEqual(['1 open', undefined])
 })
 
 test('the pane picks up a change made behind its back within one poll', async ($, on) => {

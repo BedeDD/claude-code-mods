@@ -55,7 +55,7 @@ async function refresh($: Engine): Promise<void> {
     const notes = openNotes(await (await repository($)).all())
     await update($, inbox, () => notes)
     await update($, problem, () => null)
-    $.ui.status(notes.length === 0 ? undefined : `sidecar: ${notes.length} open`)
+    $.ui.status(notes.length === 0 ? undefined : `${notes.length} open`)
   } catch (error) {
     await update($, problem, () => (error instanceof Error ? error.message : String(error)))
   }
