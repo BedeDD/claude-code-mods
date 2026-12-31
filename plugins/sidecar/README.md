@@ -31,6 +31,10 @@ No network access, no dependencies.
 echo '.sidecar/' >> .gitignore
 ```
 
+## Requirements
+
+The pane, the status line and the tools are a [mod](https://code.claude.com/docs/en/plugins/mods/overview.md). Mods need Claude Code v2.1.287 or later in the terminal; sidecar is tested with v2.1.358. Check yours with `claude --version`. Where mods are turned off, the skills still work and edit the notes file directly.
+
 ## Install and try
 
 At the prompt of a Claude Code terminal session:

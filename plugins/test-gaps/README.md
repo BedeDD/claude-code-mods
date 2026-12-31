@@ -16,6 +16,33 @@ It works with any language and test framework: the script only needs a test comm
 
 A run changes only tests. Real defects found on the way are reported separately.
 
+## What a run costs
+
+Know this before the first run:
+
+- **Time:** the tests of the area run at least eleven times, once without a bug and once per bug. The full suite runs about twice more, to confirm the misses and to check the new tests. If the tests of the area take two minutes, plan for more than 20 minutes of test time alone.
+- **Tokens:** a run starts three agents. `bug-planter` uses Opus and reads the whole area including its callers.
+
+Start with a small area that has fast tests.
+
+## Example result
+
+A shortened report, with an invented shop as the project:
+
+> **Area:** discounts. **Caught before:** 7 of 10. **Caught after:** 10 of 10.
+>
+> | # | Behaviour | Planted bug | Before | New test |
+> |---|---|---|---|---|
+> | 3 | A voucher is valid through its last day | `<=` became `<` | missed | voucher on its last day |
+> | 6 | Sale items get no extra discount | the exception for sale items is gone | missed | sale item keeps its price |
+> | 7 | Customers see only their own vouchers | the filter by customer is gone | missed | voucher of another customer is not listed |
+>
+> **Worst miss:** #7, customers could have seen the vouchers of others and no test would have noticed.
+>
+> **Real defect found:** a voucher can be redeemed twice when two orders arrive at the same time. Proven with a failing test, not fixed in this run.
+
+Ten bugs are a sample: 10 of 10 does not mean that the area is free of defects.
+
 ## Install and try
 
 At the prompt of a Claude Code terminal session:
