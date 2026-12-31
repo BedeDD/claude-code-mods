@@ -21,8 +21,6 @@ Answer `y` to add the marketplace, then pick a scope. From a shell:
 claude plugin install sidecar --marketplace BedeDD/claude-code-mods
 ```
 
-The repository is private: installing needs read access on GitHub and a git credential for github.com on the machine (an SSH key, or `gh auth login` then `gh auth setup-git`).
-
 ## Develop
 
 ```sh

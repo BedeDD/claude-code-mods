@@ -23,6 +23,14 @@ The pane refreshes immediately after the tools or Claude's `Write`/`Edit` change
 
 No network access, no dependencies.
 
+## Keep the notes out of git
+
+> **Important:** sidecar writes into your project. `.sidecar/notes.json` holds the text of every note, including closed ones, with file paths, timestamps and the Claude Code session ID. Unless you want to share that with everyone who can read the repository, ignore the folder before you add the first note:
+
+```sh
+echo '.sidecar/' >> .gitignore
+```
+
 ## Install and try
 
 At the prompt of a Claude Code terminal session:
@@ -57,7 +65,6 @@ Noted #1: Parser in lib/parse.ts drops the timezone offset
 The pane opens by itself on a wide enough terminal (from about 144 columns); otherwise run `/sidecar-pane`, or use `/sidecar:list`.
 
 Optional:
-- Add `.sidecar/` to `.gitignore` if the notes should stay private.
 - Allow the tools without a prompt: `"permissions": { "allow": ["mcp__sidecar__note_add", "mcp__sidecar__note_resolve", "mcp__sidecar__note_list"] }` in `.claude/settings.local.json`.
 
 ## Development
