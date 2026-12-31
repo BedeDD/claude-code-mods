@@ -2,6 +2,8 @@
 
 Side notes beside the chat. While Claude works toward a goal, things turn up that are off the path: a suspicion, a TODO, a code smell, something to check later. Instead of chasing them or forgetting them, they go into a small inbox as notes. You work them off or drop them later.
 
+![The sidecar pane to the right of the chat, showing three open notes with file and line or task](docs/pane.png)
+
 ## What it contains
 
 | Part | What it does | Needs the mod? |
