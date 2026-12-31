@@ -1,0 +1,5 @@
+{
+  "name": "test-gaps",
+  "version": "0.1.0",
+  "description": "Plant realistic bugs to find out whether the tests of an area notice real defects, then close the gaps."
+}

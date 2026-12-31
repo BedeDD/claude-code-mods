@@ -5,6 +5,7 @@ Personal Claude Code plugins: mods, skills and agents. The repository is a plugi
 | Plugin | What it does |
 |---|---|
 | [sidecar](plugins/sidecar) | Side notes beside the chat: note what you notice on the way, work through or dismiss it later. Pane, commands, skill. |
+| [test-gaps](plugins/test-gaps) | Plants realistic bugs to find out whether the tests of an area notice real defects, then closes the gaps. Skill, agents, script. |
 
 ## Install
 

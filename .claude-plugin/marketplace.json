@@ -6,6 +6,11 @@
       "name": "sidecar",
       "source": "./plugins/sidecar",
       "description": "Side notes beside the chat: jot down what you notice on the way, work through or dismiss it later."
+    },
+    {
+      "name": "test-gaps",
+      "source": "./plugins/test-gaps",
+      "description": "Plant realistic bugs to find out whether the tests of an area notice real defects, then close the gaps."
     }
   ]
 }
